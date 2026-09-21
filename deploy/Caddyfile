@@ -1,0 +1,5 @@
+# Caddy gets and renews the certificate on its own.
+recurly.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}

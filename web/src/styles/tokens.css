@@ -1,0 +1,83 @@
+/* Design tokens. Every colour, size and duration in the app comes from here.
+   One accent (celadon), one alert (amber), and a slate-and-bone neutral ramp.
+   Everything else is type weight, size and spacing. */
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+:root {
+  color-scheme: dark;
+
+  /* ground and surfaces */
+  --ground: oklch(0.205 0.018 245);
+  --surface-1: oklch(0.238 0.019 245);
+  --surface-2: oklch(0.272 0.02 245);
+  --surface-3: oklch(0.315 0.021 245);
+  --inset: oklch(0.175 0.016 245);
+  --line: oklch(0.945 0.014 90 / 0.085);
+  --line-strong: oklch(0.945 0.014 90 / 0.17);
+
+  /* ink */
+  --text: oklch(0.945 0.014 90);
+  --text-2: oklch(0.775 0.016 90);
+  --text-3: oklch(0.665 0.016 95);
+
+  /* the accent: celadon. Used for the primary action, focus, savings, and the current thing. */
+  --accent: oklch(0.85 0.09 150);
+  --accent-strong: oklch(0.89 0.095 150);
+  --accent-wash: oklch(0.85 0.09 150 / 0.13);
+  --accent-line: oklch(0.85 0.09 150 / 0.4);
+  --accent-ink: oklch(0.22 0.035 150);
+
+  /* the alert: amber. Used only for time running out and for destructive actions. */
+  --alert: oklch(0.79 0.15 65);
+  --alert-wash: oklch(0.79 0.15 65 / 0.13);
+  --alert-line: oklch(0.79 0.15 65 / 0.45);
+
+  /* type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', 'Helvetica Neue', system-ui, sans-serif;
+
+  --fs-xs: 0.75rem; /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-base: 0.9375rem; /* 15 */
+  --fs-md: 1.0625rem; /* 17 */
+  --fs-lg: 1.3125rem; /* 21 */
+  --fs-xl: 1.75rem; /* 28 */
+  --fs-2xl: 2.375rem; /* 38 */
+  --fs-3xl: 3.25rem; /* 52 */
+  --fs-hero: clamp(3.75rem, 9vw, 7rem);
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.55;
+
+  /* space: a 4px grid */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+
+  /* shape: small on controls, larger on surfaces */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 14px;
+
+  /* layout */
+  --rail: 15.5rem;
+  --page-max: 74rem;
+  --page-pad: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 480ms;
+}

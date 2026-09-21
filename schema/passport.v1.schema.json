@@ -1,0 +1,401 @@
+{
+  "$defs": {
+    "CycleObject": {
+      "properties": {
+        "every": {
+          "maximum": 365,
+          "minimum": 1,
+          "title": "Every",
+          "type": "integer"
+        },
+        "unit": {
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "every",
+        "unit"
+      ],
+      "title": "CycleObject",
+      "type": "object"
+    },
+    "PassportDecision": {
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "keep",
+            "cancel",
+            "pause",
+            "review_later"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Reason",
+          "type": "string"
+        },
+        "renewal_for": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Renewal For"
+        },
+        "review_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review On"
+        }
+      },
+      "required": [
+        "date",
+        "decision"
+      ],
+      "title": "PassportDecision",
+      "type": "object"
+    },
+    "PassportDependency": {
+      "properties": {
+        "kind": {
+          "default": "other",
+          "enum": [
+            "person",
+            "project",
+            "files",
+            "storage",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "PassportDependency",
+      "type": "object"
+    },
+    "PassportNote": {
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "text"
+      ],
+      "title": "PassportNote",
+      "type": "object"
+    },
+    "PassportPriceChange": {
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "from": {
+          "minimum": 0,
+          "title": "From",
+          "type": "number"
+        },
+        "to": {
+          "minimum": 0,
+          "title": "To",
+          "type": "number"
+        }
+      },
+      "required": [
+        "date",
+        "from",
+        "to"
+      ],
+      "title": "PassportPriceChange",
+      "type": "object"
+    }
+  },
+  "description": "One subscription, portable.",
+  "properties": {
+    "passport_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Passport Version",
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "price": {
+      "maximum": 10000000,
+      "minimum": 0,
+      "title": "Price",
+      "type": "number"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "billing_cycle": {
+      "anyOf": [
+        {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly",
+            "quarterly",
+            "yearly"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/CycleObject"
+        }
+      ],
+      "default": "monthly",
+      "title": "Billing Cycle"
+    },
+    "started": {
+      "format": "date",
+      "title": "Started",
+      "type": "string"
+    },
+    "trial_ends": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trial Ends"
+    },
+    "status": {
+      "default": "active",
+      "enum": [
+        "active",
+        "trial",
+        "paused",
+        "cancelled"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "cancelled_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cancelled On"
+    },
+    "category": {
+      "default": "",
+      "maxLength": 40,
+      "title": "Category",
+      "type": "string"
+    },
+    "payment_method": {
+      "default": "",
+      "maxLength": 80,
+      "title": "Payment Method",
+      "type": "string"
+    },
+    "manage_url": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Manage Url",
+      "type": "string"
+    },
+    "purpose": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "intended_outcome": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Intended Outcome",
+      "type": "string"
+    },
+    "intended_until": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Intended Until"
+    },
+    "purpose_completed": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Purpose Completed"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/PassportDependency"
+      },
+      "maxItems": 30,
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "important_content": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Important Content",
+      "type": "array"
+    },
+    "cancellation_difficulty": {
+      "default": "easy",
+      "enum": [
+        "easy",
+        "annoying",
+        "phone_call"
+      ],
+      "title": "Cancellation Difficulty",
+      "type": "string"
+    },
+    "value_rating": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Rating"
+    },
+    "last_used": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Used"
+    },
+    "price_history": {
+      "items": {
+        "$ref": "#/$defs/PassportPriceChange"
+      },
+      "title": "Price History",
+      "type": "array"
+    },
+    "usage_log": {
+      "items": {
+        "format": "date",
+        "type": "string"
+      },
+      "title": "Usage Log",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "$ref": "#/$defs/PassportNote"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "decision_history": {
+      "items": {
+        "$ref": "#/$defs/PassportDecision"
+      },
+      "title": "Decision History",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "price",
+    "started"
+  ],
+  "title": "Recurly Subscription Passport (v1)",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/recurly-app/recurly/schema/passport.v1.schema.json"
+}

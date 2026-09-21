@@ -1,0 +1,29 @@
+# /etc/systemd/system/recurly.service
+# Assumes the repo is at /opt/recurly with a virtualenv at /opt/recurly/.venv,
+# the frontend built (npm run build), and optional settings in /etc/recurly.env
+# (copy .env.example there and uncomment what you change; the file may be absent).
+#   sudo useradd --system --home /var/lib/recurly --create-home recurly
+#   sudo systemctl enable --now recurly
+[Unit]
+Description=Recurly
+After=network.target
+
+[Service]
+Type=simple
+User=recurly
+Group=recurly
+WorkingDirectory=/opt/recurly/server
+EnvironmentFile=-/etc/recurly.env
+Environment=RECURLY_DATA_DIR=/var/lib/recurly
+ExecStart=/opt/recurly/.venv/bin/python -m recurly
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/recurly
+
+[Install]
+WantedBy=multi-user.target
