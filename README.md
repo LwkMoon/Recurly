@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset=".github/banner/banner-phone-dark.svg"><source media="(max-width:600px)" srcset=".github/banner/banner-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/banner/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/banner/banner-light.svg"><img src=".github/banner/banner-dark.svg" width="100%" alt="Recurly: A private subscription tracker that reminds you why you signed up."></picture></p>
+
 <h1 align="center">Recurly</h1>
 <p align="center"><strong>Don't just track what you pay. Remember why you pay for it.</strong></p>
 
